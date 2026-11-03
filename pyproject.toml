@@ -1,0 +1,106 @@
+[project]
+name = "v2d-t3"
+version = "0.1.0"
+description = "V2D 2026 Track 3 entry: stage code around the NVIDIA video-to-data pipeline"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "pandas>=2.0",
+  "pyarrow>=14.0",
+  "pyyaml>=6.0",
+  "opencv-python-headless>=4.8",
+  "pillow>=10.0",
+  "trimesh>=4.0",
+]
+
+[project.scripts]
+v2d-audit-dataset = "v2d_t3.cli.audit_dataset:main"
+v2d-build-mesh-candidates = "v2d_t3.cli.build_mesh_candidates:main"
+v2d-build-tracker-image = "v2d_t3.cli.build_tracker_image:main"
+v2d-check-calibration = "v2d_t3.cli.check_calibration:main"
+v2d-check-upload = "v2d_t3.cli.check_upload:main"
+v2d-collect-meshes = "v2d_t3.cli.collect_meshes:main"
+v2d-estimate-scale = "v2d_t3.cli.estimate_scale:main"
+v2d-evaluate-selected = "v2d_t3.cli.evaluate_selected:main"
+v2d-ground-episodes = "v2d_t3.cli.ground_episodes:main"
+v2d-postprocess-bundles = "v2d_t3.cli.postprocess_bundles:main"
+v2d-prepare-episodes = "v2d_t3.cli.prepare_episodes:main"
+v2d-render-frame-sheets = "v2d_t3.cli.render_frame_sheets:main"
+v2d-run-recipe-study = "v2d_t3.cli.run_recipe_study:main"
+v2d-run-reconstruction = "v2d_t3.cli.run_reconstruction:main"
+v2d-select-meshes = "v2d_t3.cli.select_meshes:main"
+v2d-score-baselines = "v2d_t3.cli.score_baselines:main"
+v2d-score-public = "v2d_t3.cli.score_public:main"
+v2d-train-episodes = "v2d_t3.cli.train_episodes:main"
+v2d-validate-stereo-scale = "v2d_t3.cli.validate_stereo_scale:main"
+v2d-write-checkpoints = "v2d_t3.cli.write_checkpoints:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "black>=24", "isort>=5.13", "pylint>=3.2", "huggingface_hub>=0.34"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 99
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 99
+known_first_party = ["v2d_t3"]
+skip_gitignore = true
+
+[tool.ruff]
+line-length = 99
+target-version = "py311"
+extend-exclude = ["external", "data", "outputs"]
+
+[tool.ruff.lint]
+# Formatting and import order belong to black and isort; ruff adds the bug-pattern rules.
+select = ["E", "F", "W", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pylint.main]
+py-version = "3.11"
+# Compiled extensions pylint must import to see their members; OpenCV's are generated.
+extension-pkg-allow-list = ["scipy.spatial"]
+
+[tool.pylint.typecheck]
+generated-members = ["cv2.*", "scipy.spatial.*"]
+ignore-paths = ["^external/.*", "^data/.*", "^outputs/.*"]
+
+[tool.pylint.format]
+max-line-length = 99
+
+[tool.pylint.basic]
+# K, R and T are the camera matrix, rotation and translation in multiple-view geometry.
+good-names = ["i", "j", "k", "n", "x", "y", "z", "u", "v", "K", "R", "T", "_"]
+# Transforms are named <to>_T_<from> (docs/conventions.md).
+variable-rgx = "^[a-z_][a-z0-9_]*(_T_[a-z0-9_]+)?$"
+argument-rgx = "^[a-z_][a-z0-9_]*(_T_[a-z0-9_]+)?$"
+attr-rgx = "^[a-z_][a-z0-9_]*(_T_[a-z0-9_]+)?$"
+
+[tool.pylint."messages control"]
+# f-strings in log calls are the house style.
+disable = ["logging-fstring-interpolation"]
+
+[tool.pylint.design]
+max-args = 8
+max-positional-arguments = 8
+max-locals = 20
+max-branches = 12
+max-statements = 50
+# LIMIT: flat config dataclasses mirror their YAML; TrainConfig has 15 fields. Split it
+# into replay, solver and selection groups if it grows.
+max-attributes = 15

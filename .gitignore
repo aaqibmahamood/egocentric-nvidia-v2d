@@ -1,0 +1,42 @@
+# external code and kits, fetched at pinned versions
+external/
+
+# data, outputs, weights: never committed
+data/
+outputs/
+results/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.pkl
+*.npz
+*.parquet
+*.mp4
+*.png
+*.glb
+*.obj
+*.ply
+*.stl
+!tests/fixtures/**
+
+# machine-local settings (host paths)
+config/paths.local.yaml
+
+# secrets
+.env
+.kaggle/
+access_token
+kaggle.json
+*token*
+
+# tooling
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv-pipeline/
+*.egg-info/

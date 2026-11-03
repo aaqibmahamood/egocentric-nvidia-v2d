@@ -1,0 +1,32 @@
+# Physical priors on reconstructed object tracks. Schema: docs/configuration.md.
+flip_rate_deg_per_frame: 35.0
+# Final tracks turn no faster than this: the fastest public motion-capture object (5,246 frames).
+final_rotation_rate_deg_per_frame: 24.0
+# A wrist moving farther than this in one frame is a hand reconstruction error, not motion.
+wrist_max_jump_m: 0.10
+# Hand tracks are low-passed (zero-phase Butterworth) at the cutoff used for human movement
+# kinematics; the filter runs at the video frame rate, one bundle frame per video frame.
+hand_lowpass:
+  hz: 6.0
+  order: 4
+video_fps_hz: 20.25
+# Rest-hold: hold at the mean of the first frames until the track leaves it for a run of frames.
+hold_early_frames: 10
+release_move_m: 0.03
+release_move_deg: 15.0
+release_run_frames: 5
+static_hand_clearance_m: 0.15
+static_min_frames: 8
+# Objects held at one pose for the whole episode; they barely move in the public tracks.
+static_objects: [plastic_dish_rack]
+# The tracker has lost the object where its mesh silhouette overlaps the object mask (hand pixels
+# left out) less than this; the rotation there is interpolated from the frames around it.
+track_min_iou: 0.4
+# Solids of revolution: spin about their own axis cannot be seen, so it is removed from the track.
+symmetric_objects: [blue_cup, beige_cup]
+# A mesh whose frame-0 bottom floats more than min_float_m above the stereo table is stretched down
+# to it, unless by more than max_stretch of its height or it stands on another object.
+base_completion:
+  min_float_m: 0.01
+  max_stretch: 0.35
+  stack_tolerance_m: 0.03

@@ -1,0 +1,26 @@
+# Colour camera, stereo depth and fusion; schema in docs/configuration.md. The stereo pair
+# and baseline come from the factory calibration, used as given (v2d-check-calibration).
+colour_camera: ego_cam_a
+# Factory focal times this scale, principal point centred: keeps 98 percent of pixels valid
+# and the raw bottom edge, where hands enter, in view.
+undistort_focal_scale: 0.85
+depth_window_m: [0.15, 3.0]
+scale_smoothing_frames: 9
+min_scale_anchors: 2000
+sgbm:
+  num_disparities: 192
+  block_size: 5
+  uniqueness_ratio: 10
+  speckle_window: 100
+  speckle_range: 2
+  disp12_max_diff: 1
+# Table-plane gravity: dominant plane in near stereo depth, sampled every N frames.
+table_gravity:
+  every_n_frames: 15
+  max_depth_m: 1.2
+  min_points: 5000
+  sample_points: 40000
+  ransac_threshold_m: 0.006
+  min_inlier_fraction: 0.08
+  distance_tolerance_m: 0.10
+  seed: 0

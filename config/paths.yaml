@@ -1,0 +1,7 @@
+# Relative paths resolve against the repo root. A machine overrides any key in
+# config/paths.local.yaml (ignored by git).
+dataset_root: data/v2d/track_3
+pipeline_root: external/video_to_data
+mv_sam3d_root: external/MV-SAM3D
+kit_root: external/v2d_submission_kit
+outputs_root: outputs

@@ -1,0 +1,49 @@
+# FlashCHORD overrides on top of experiment=sharpa_flash_sac. Schema: docs/configuration.md.
+# Motion speed 1.0 makes one evaluator step one video frame; the curriculum scales with the budget.
+world_count: 512
+total_environment_steps: 80531456
+replay_capacity_per_world: 1024
+replay_minimum_per_world: 100
+save_interval_environment_steps: 4194304
+# Two-object scenes overflow 1024 / 512; 512 worlds keep the doubled buffers in device memory.
+njmax: 2048
+nconmax: 1024
+motion_speed: 1.0
+seed: 42
+contact:
+  # force_closure or contact_wrench_support (the recipe's default)
+  reward: force_closure
+  reward_weight: 10.0
+  # Missed and unintended reference-contact penalties, set in every curriculum stage; zero as in
+  # NVIDIA's force-closure recipe for monocular ego video (recipe values -1.0 and -10.0).
+  missed_weight: 0.0
+  unintended_weight: 0.0
+# Keypoints sit 1 m from the object, so rotation errors flatten the recipe's 0.1 width. Cut-offs are
+# the CHORD paper's 15 cm and 40 deg, in training only; the wrist cut-off stays the recipe's.
+tracking:
+  object_keypoints_var: 0.2
+  object_position_m: 0.15
+  object_orientation_rad: 0.7
+  wrist_position_m: 0.15
+  termination_weight: -100.0
+  # Recipe 1.0; the evaluator keeps it through the checkpoint config.
+  contact_friction: 1.5
+
+  # Recipe 25 / 6: twice the stiffness at the same damping ratio, lag about 0.17 s instead of 0.24 s.
+  wrist_kp: 50.0
+  wrist_kd: 8.5
+
+  # Recipe 0.1: the evaluator starts at frame 0, and training rarely practises the first grasp.
+  first_frame_reset_probability: 0.3
+# Checkpoint choice: the top_k checkpoints by one evaluation get `repeats` more evaluations and the
+# lowest mean MPPE wins; one evaluation varies (the GPU simulation is not bit-exact run to run).
+selection:
+  top_k: 3
+  repeats: 3
+# Retry off: the 2x-budget retry never lowered the best MPPE on public 41 or 2.
+retry:
+  mppe_cm: 100.0
+  budget_factor: 2
+# Upper bounds that stop a hung run; an 80M-step run takes about 3 hours on one GPU.
+train_timeout_s: 21600
+evaluate_timeout_s: 1800

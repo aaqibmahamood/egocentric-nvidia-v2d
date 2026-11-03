@@ -1,0 +1,77 @@
+# Every scored and public episode; schema in docs/configuration.md. Frame 0 is the reference,
+# except where one object sits on another there: then a frame where they stand apart.
+
+prompts:
+  white_pot: white saucepan with handle
+  white_pot_lid: white lid with black knobs
+  wooden_spoon: wooden spoon
+  beige_cup: beige cup
+  blue_cup: blue cup
+  plastic_dish_rack: white dish rack
+  mini_sweeper: small brush
+  mini_dust_pan: yellow dust pan
+  water_pitcher: white watering can
+  wooden_piece_1: light colored wooden plank on a table
+  wooden_piece_2: light colored wooden plank on a table
+
+defaults:
+  reference_frame: 0
+  rest_hold: true
+
+episodes:
+  # scored (evaluation split), objects in roster slot order
+  - {episode_index: 1, split: eval, objects: [white_pot, white_pot_lid], reference_frame: 230,
+     notes: "lid on the pot at frame 0, off and apart from frame 83 to 250; pot at rest at 230"}
+  - {episode_index: 3, split: eval, objects: [white_pot, wooden_spoon],
+     notes: "pot stays on the table, held by the handle; spoon lifted, stirred, returned"}
+  - {episode_index: 5, split: eval, objects: [white_pot, wooden_spoon]}
+  - {episode_index: 6, split: eval, objects: [white_pot, wooden_spoon]}
+  - {episode_index: 8, split: eval, objects: [beige_cup, white_pot]}
+  - {episode_index: 10, split: eval, objects: [blue_cup, beige_cup]}
+  - {episode_index: 14, split: eval, objects: [blue_cup, plastic_dish_rack]}
+  - {episode_index: 15, split: eval, objects: [plastic_dish_rack, wooden_spoon]}
+  - {episode_index: 16, split: eval, objects: [plastic_dish_rack, wooden_spoon]}
+  - {episode_index: 19, split: eval, objects: [mini_sweeper, mini_dust_pan],
+     notes: "sweeper is a small brush with a wooden ring handle, mostly inside the hand"}
+  - {episode_index: 20, split: eval, objects: [blue_cup, water_pitcher],
+     notes: "left hand already holds the cup at frame 0"}
+  - {episode_index: 25, split: eval, objects: [wooden_piece_1, wooden_piece_2],
+     pick: {wooden_piece_1: left, wooden_piece_2: right},
+     notes: "two mirror-image boards slotted into a cross; as in public 23 and 24, piece_1 is
+             the left board at frame 0 and piece_2 the right"}
+  - {episode_index: 28, split: eval, objects: [plastic_dish_rack, white_pot]}
+  - {episode_index: 30, split: eval, objects: [mini_sweeper, plastic_dish_rack],
+     notes: "sweeper stands inside the dish rack at frame 0"}
+  - {episode_index: 32, split: eval, objects: [blue_cup, wooden_spoon],
+     notes: "left hand already holds the cup at frame 0"}
+  - {episode_index: 33, split: eval, objects: [blue_cup, wooden_spoon]}
+  - {episode_index: 35, split: eval, objects: [wooden_spoon]}
+  - {episode_index: 36, split: eval, objects: [wooden_spoon]}
+  - {episode_index: 37, split: eval, objects: [wooden_spoon]}
+  - {episode_index: 38, split: eval, objects: [mini_dust_pan]}
+  # public, objects in the parquet's declared order
+  - {episode_index: 0, split: public, objects: [white_pot, white_pot_lid]}
+  - {episode_index: 2, split: public, objects: [white_pot, white_pot_lid], reference_frame: 210,
+     notes: "lid on the pot at frame 0, off and apart from frame 70 to 260; pot at rest at 210"}
+  - {episode_index: 11, split: public, objects: [beige_cup, blue_cup],
+     notes: "per-frame object order is reversed relative to the declared order"}
+  - {episode_index: 12, split: public, objects: [blue_cup, plastic_dish_rack]}
+  - {episode_index: 13, split: public, objects: [blue_cup, plastic_dish_rack]}
+  - {episode_index: 18, split: public, objects: [mini_dust_pan, mini_sweeper],
+     notes: "per-frame object order is reversed relative to the declared order"}
+  - {episode_index: 21, split: public, objects: [blue_cup, water_pitcher]}
+  - {episode_index: 22, split: public, objects: [blue_cup, water_pitcher]}
+  - {episode_index: 23, split: public, objects: [wooden_piece_1, wooden_piece_2],
+     pick: {wooden_piece_1: left, wooden_piece_2: right}}
+  - {episode_index: 24, split: public, objects: [wooden_piece_1, wooden_piece_2],
+     pick: {wooden_piece_1: left, wooden_piece_2: right}}
+  - {episode_index: 26, split: public, objects: [plastic_dish_rack, white_pot]}
+  - {episode_index: 27, split: public, objects: [plastic_dish_rack, white_pot]}
+  - {episode_index: 31, split: public, objects: [mini_sweeper, plastic_dish_rack]}
+  - {episode_index: 39, split: public, objects: [mini_dust_pan]}
+  - {episode_index: 40, split: public, objects: [mini_dust_pan]}
+  - {episode_index: 41, split: public, objects: [white_pot]}
+  - {episode_index: 42, split: public, objects: [white_pot]}
+  - {episode_index: 43, split: public, objects: [white_pot]}
+  - {episode_index: 44, split: public, objects: [white_pot]}
+  - {episode_index: 45, split: public, objects: [white_pot]}

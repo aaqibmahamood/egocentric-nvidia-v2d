@@ -1,0 +1,72 @@
+# Reconstruction, mesh selection and grounding settings. Schema: docs/configuration.md.
+seed: 0
+hand_tracking: hamer
+# Hand dropouts up to this many frames are interpolated, which covers most grasps.
+interp_max_gap_frames: 40
+# Detections overlapping more than this are one object when picking left or right.
+distinct_box_max_iou: 0.5
+# MV-SAM3D candidates and the silhouette judge that may replace the tracked mesh.
+mesh_selection:
+  views: 6
+  view_sets: 2
+  seeds: [42, 2, 3]
+  min_area_ratio: 0.5
+  depth_margin_px: 25
+  judge_frame_step: 25
+  judge_face_budget: 4096
+  judge_placements: 3
+  judge_depth_gate_cm: 0.5
+  judge_min_iou_gain: 0.02
+# Object size: only a mesh longer than oversize_ratio x its stereo-depth length is re-sized, by the
+# pipeline's search on clear frames (large mask, no hand near), median; applied if it moves by min_change.
+scale_estimation:
+  frames: 5
+  min_area_ratio: 0.5
+  hand_margin_px: 25
+  oversize_ratio: 1.18
+  sink_trigger_m: 0.06
+  min_change: 0.10
+  search_lo: 0.5
+  search_hi: 2.0
+  search_samples: 9
+  search_levels: 4
+# Tracker re-registration when the depth disagrees (v2d-build-tracker-image bakes these in): the
+# floor or factor x the object's own residual over its first clean frames, whichever is larger.
+tracker_recovery:
+  depth_floor_m: 0.04
+  baseline_frames: 20
+  baseline_factor: 2.0
+  cooldown_frames: 5
+  tie_tolerance_m: 0.01
+  min_depth_pixels: 200
+# Hands out of contact keep their lowest robot task frame this far above the table (the hand's
+# collision geometry reaches 4.1 cm below it), the lift smoothed over an odd number of frames.
+hand_lift:
+  clearance_m: 0.045
+  smooth_frames: 9
+# A hand over trigger_gap_m from the object it grips as that object starts to move is moved down by
+# the height gap (at most max_shift_m), never to more than table_margin_m under the table top.
+hand_align:
+  trigger_gap_m: 0.02
+  move_m: 0.02
+  max_shift_m: 0.08
+  smooth_frames: 9
+  nearest_tips: 2
+  surface_samples: 2000
+  grasp_frames: 19
+  table_margin_m: 0.0
+# The merged scene is raised so the table top sits here, clear of the simulator's ground plane
+# at z = 0 (a table on the ground plane shakes the objects); the shipped sample's table is at 1 m.
+table_top_m: 1.0
+reconstruction_timeout_s: 14400
+step_timeout_s: 3600
+# Retarget options, off in the pipeline: smooth MANO joints, push fingers out of the object
+# (never for metric bundles, NVIDIA onboarding guide; hand scale here is ~1.0).
+retarget_smooth_reference: true
+retarget_surface_project: false
+# Objects of one solid material: the grounded URDF's mass is this density (wood 700) times the volume
+# of the object's watertight simulation mesh. Inertia, origin and other objects stay the generator's.
+solid_density_kg_m3:
+  wooden_spoon: 700.0
+  wooden_piece_1: 700.0
+  wooden_piece_2: 700.0

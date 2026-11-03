@@ -1,0 +1,23 @@
+# Training run behind each scored episode's submitted policy, one "<episode> <run name>" per line.
+# scripts/gpu/train_queue.sh trains each into runs/study/<run name> under FlashCHORD with
+# config/train.yaml; v2d-write-checkpoints maps each episode to its run's selected checkpoint.
+1 ep1_final80
+3 ep3_com80
+5 ep5_final80
+6 ep6_final80
+8 ep8_final80
+10 ep10_final80
+14 ep14_final80
+15 ep15_final80
+16 ep16_final80
+19 ep19_final80
+20 ep20_final80
+25 ep25_final80
+28 ep28_final80
+30 ep30_final80
+32 ep32_final80
+33 ep33_final80
+35 ep35_final80
+36 ep36_final80
+37 ep37_final80
+38 ep38_final80
