@@ -29,10 +29,11 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from scipy.spatial.transform import Rotation
 
-from v2d_t3.config import HandAlign, HandLift
+from v2d_t3.config import HandAlign, HandAttach, HandLift
 from v2d_t3.conventions import wxyz_to_xyzw
 from v2d_t3.flashchord_client import CONTAINER_ASSETS
 from v2d_t3.hand_align import hand_shift, surface_points
+from v2d_t3.hand_attach import attach_hands
 
 SIDES = ("left", "right")
 SHIFTED = ("link_contact_positions", "object_contact_positions")
@@ -67,6 +68,7 @@ class Placement:
     hand_lift: HandLift | None = None
     hand_align: HandAlign | None = None
     table_top_m: float | None = None
+    hand_attach: HandAttach | None = None
 
 
 NO_PLACEMENT = Placement()
@@ -207,10 +209,20 @@ def _place(
 ) -> tuple[SupportDisk, dict[str, Any]]:
     """Align and lift the hands, then raise the scene to the table top; return table, report."""
     aligned, held = _align(row, objects, settings.hand_align, table.top_z)
+    attached = {}
+    if settings.hand_attach is not None:
+        meshes = [
+            surface_points(
+                str(o.asset_dir / f"{o.sequence}.obj"), settings.hand_attach.surface_samples
+            )
+            for o in objects
+        ]
+        attached, kept = attach_hands(row, meshes, settings.hand_attach)
+        held = kept if held is None else {s: held[s] | kept[s] for s in SIDES}
     lifted = {}
     if settings.hand_lift is not None:
         lifted = lift_hands(row, table.top_z, settings.hand_lift, held)
-    report = {"hand_align": aligned, "hand_lift_max_m": lifted}
+    report = {"hand_align": aligned, "hand_attach": attached, "hand_lift_max_m": lifted}
     if settings.table_top_m is None:
         return table, report
     raise_scene(row, settings.table_top_m - table.top_z)

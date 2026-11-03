@@ -305,6 +305,32 @@ def _hand_align(path: Path, raw: dict[str, Any]) -> HandAlign:
     return align
 
 
+@dataclass(frozen=True)
+class HandAttach:
+    """When a carrying hand is held on its object and the ramp back to its own motion."""
+
+    good_gap_m: float
+    move_m: float
+    move_deg: float
+    smooth_frames: int
+    nearest_tips: int
+    surface_samples: int
+    grasp_frames: int
+
+
+def _hand_attach(path: Path, raw: dict[str, Any]) -> HandAttach:
+    _check_keys(path, "hand_attach", raw, _field_names(HandAttach))
+    attach = HandAttach(**raw)
+    if min(attach.good_gap_m, attach.move_m, attach.move_deg) <= 0:
+        raise ConfigError(f"{path}: hand_attach good_gap_m, move_m and move_deg must be > 0")
+    if (
+        min(attach.smooth_frames, attach.nearest_tips, attach.grasp_frames) < 1
+        or attach.surface_samples < 100
+    ):
+        raise ConfigError(f"{path}: hand_attach counts must be >= 1 and surface_samples >= 100")
+    return attach
+
+
 def _tracker_recovery(path: Path, raw: dict[str, Any]) -> RecoveryParams:
     _check_keys(path, "tracker_recovery", raw, _field_names(RecoveryParams))
     params = RecoveryParams(**raw)
@@ -330,6 +356,7 @@ class PipelineConfig:
     tracker_recovery: RecoveryParams
     hand_lift: HandLift
     hand_align: HandAlign
+    hand_attach: HandAttach
     table_top_m: float
     reconstruction_timeout_s: int
     step_timeout_s: int
@@ -353,6 +380,7 @@ def load_pipeline_config(path: Path = CONFIG_DIR / "pipeline.yaml") -> PipelineC
             "tracker_recovery": _tracker_recovery(path, data["tracker_recovery"]),
             "hand_lift": _hand_lift(path, data["hand_lift"]),
             "hand_align": _hand_align(path, data["hand_align"]),
+            "hand_attach": _hand_attach(path, data["hand_attach"]),
         }
     )
     if cfg.hand_tracking not in HAND_TRACKERS:

@@ -24,7 +24,7 @@
 | 4 | prompts, boxes and left/right picks per object; one camera trajectory per episode | identical objects, two-object scenes |
 | 5 | MV-SAM3D on two six-view sets, three seeds; silhouette and depth judge | single-view meshes get proportions wrong |
 | 6 | flip repair, rotation interpolated where tracking is lost, symmetric spin removed, still objects held still | tracker drift and jitter |
-| 7 | 20 fps references, objects merged on one table, hands moved down to the object they lift, wooden objects weighted by volume, centre of mass at the mesh centroid | the evaluator steps once per frame; reconstructed hands hover above objects |
+| 7 | 20 fps references, objects merged on one table, hands moved down to the object they lift and held on an object while carrying it, wooden objects weighted by volume, centre of mass at the mesh centroid | the evaluator steps once per frame; reconstructed hands hover above or drift off the objects they hold, which removes the contact the policy is rewarded for |
 | 8 | settings below | one GPU, about 3 hours per episode |
 
 ## Training

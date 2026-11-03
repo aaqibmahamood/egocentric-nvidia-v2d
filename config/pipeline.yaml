@@ -55,6 +55,16 @@ hand_align:
   surface_samples: 2000
   grasp_frames: 19
   table_margin_m: 0.0
+# A moving object's carrier (nearest fingertips within good_gap_m at onset) keeps its last in-reach
+# grasp, moved with the object; move_deg is above the 2-6 deg tracker jitter of objects at rest.
+hand_attach:
+  good_gap_m: 0.02
+  move_m: 0.02
+  move_deg: 8.0
+  smooth_frames: 9
+  nearest_tips: 2
+  surface_samples: 2000
+  grasp_frames: 19
 # The merged scene is raised so the table top sits here, clear of the simulator's ground plane
 # at z = 0 (a table on the ground plane shakes the objects); the shipped sample's table is at 1 m.
 table_top_m: 1.0

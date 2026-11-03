@@ -192,7 +192,9 @@ def main() -> int:
             inputs,
             sequence_id,
             paths.ground_assets().resolve(),
-            placement=Placement(pipeline.hand_lift, pipeline.hand_align, pipeline.table_top_m),
+            placement=Placement(
+                pipeline.hand_lift, pipeline.hand_align, pipeline.table_top_m, pipeline.hand_attach
+            ),
         )
         out = grounding.run_data / ep.split / sequence_id / "merge.json"
         out.write_text(json.dumps(summary, indent=1), encoding="utf-8")

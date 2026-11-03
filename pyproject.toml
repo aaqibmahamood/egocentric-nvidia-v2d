@@ -101,6 +101,6 @@ max-positional-arguments = 8
 max-locals = 20
 max-branches = 12
 max-statements = 50
-# LIMIT: flat config dataclasses mirror their YAML; TrainConfig has 15 fields. Split it
-# into replay, solver and selection groups if it grows.
-max-attributes = 15
+# LIMIT: flat config dataclasses mirror their YAML; PipelineConfig has 16 fields. Group the
+# hand_lift, hand_align and hand_attach blocks under one key if it grows.
+max-attributes = 16

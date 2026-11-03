@@ -43,7 +43,7 @@ class Grip:
     surface: np.ndarray
 
 
-def _nearest_tips(
+def nearest_tips(
     tips: np.ndarray, surface: np.ndarray, count: int
 ) -> tuple[np.ndarray, np.ndarray]:
     """Return each frame's mean distance and mean tip-to-surface vector of the nearest tips.
@@ -63,7 +63,7 @@ def _nearest_tips(
     return gaps, vectors
 
 
-def _moving(position: np.ndarray, window: int, travel_m: float) -> np.ndarray:
+def moving_frames(position: np.ndarray, window: int, travel_m: float) -> np.ndarray:
     """Return the frames where the object travels more than ``travel_m`` within ``window``."""
     last = len(position) - 1
     frames = np.arange(len(position))
@@ -80,7 +80,7 @@ def _window(moving: np.ndarray, smooth_frames: int) -> np.ndarray:
     return np.clip(1.0 - away / smooth_frames, 0.0, 1.0)
 
 
-def _tip_frames(row: dict[str, Any], side: str) -> tuple[np.ndarray, np.ndarray]:
+def tip_frames(row: dict[str, Any], side: str) -> tuple[np.ndarray, np.ndarray]:
     """Return one hand's robot task frames (frames, frames, 7) and its fingertip indices."""
     frames = np.asarray(row[f"robot_{side}_frames"], dtype=np.float64)
     names = row[f"{side}_robot_frame_names"]
@@ -98,7 +98,7 @@ def _grip(
     align: HandAlign,
 ) -> Grip | None:
     """Return the hand's grip on one body, or None when the body never moves."""
-    moving = _moving(position, align.smooth_frames, align.move_m)
+    moving = moving_frames(position, align.smooth_frames, align.move_m)
     if not moving.any():
         return None
     grasp = np.zeros_like(moving)
@@ -107,7 +107,7 @@ def _grip(
     grasp &= moving
     turn = Rotation.from_quat(wxyz_to_xyzw(rotation))
     surface = np.stack([turn[t].apply(points) for t in range(len(tips))]) + position[:, None, :]
-    gaps, vectors = _nearest_tips(tips, surface, align.nearest_tips)
+    gaps, vectors = nearest_tips(tips, surface, align.nearest_tips)
     return Grip(float(np.median(gaps[grasp])), moving, grasp, vectors, surface)
 
 
@@ -129,7 +129,7 @@ def hand_shift(
     Outcomes: ``none`` (no object moves), ``close`` (already within the trigger),
     ``unresolved`` (a vertical move does not close the gap) and ``aligned``.
     """
-    frames, tips_at = _tip_frames(row, side)
+    frames, tips_at = tip_frames(row, side)
     tips = frames[:, tips_at, :3]
     position = np.asarray(row["object_body_position"], dtype=np.float64)
     rotation = np.asarray(row["object_body_wxyz"], dtype=np.float64)
@@ -153,7 +153,7 @@ def hand_shift(
         shift = np.maximum(_smooth(floored, align.smooth_frames), -reach)
     moved = tips.copy()
     moved[:, :, 2] += shift[:, None]
-    after, _ = _nearest_tips(moved, grip.surface, align.nearest_tips)
+    after, _ = nearest_tips(moved, grip.surface, align.nearest_tips)
     if float(np.median(after[grip.grasp])) > align.trigger_gap_m:
         return zero, "unresolved"
     return shift, "aligned"
