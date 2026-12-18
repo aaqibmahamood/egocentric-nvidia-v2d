@@ -131,31 +131,24 @@ to 9.0 for reconstruction, driver 580 or newer for training, the gated SAM 3D we
 MANO hand model.
 
 ```bash
-make fetch                # pinned pipeline, MV-SAM3D, submission kit, dataset
-make setup                # virtual environment
+make fetch          # pinned pipeline, MV-SAM3D, submission kit, dataset
+make setup          # virtual environment
 make lint test
 
 export HF_TOKEN=... ACCEPT_NVIDIA_MODEL_EULA=1 MANO_DIR=/path/to/mano
-bash scripts/gpu/setup.sh # images, weights and environments, once per machine
-bash scripts/gpu/smoke.sh # reconstruction and training smoke tests
+make gpu-setup      # images, weights and environments, once per machine
+make smoke          # reconstruction and training smoke tests
 ```
 
 Reproduce the submission:
 
 ```bash
-v2d-prepare-episodes --split eval
-v2d-build-tracker-image
-v2d-run-reconstruction --split eval
-v2d-estimate-scale --split eval
-v2d-run-reconstruction --split eval      # track again at the corrected scale
-v2d-build-mesh-candidates --split eval
-v2d-select-meshes --split eval
-v2d-postprocess-bundles --split eval
-v2d-ground-episodes --split eval
-bash scripts/gpu/train_queue.sh config/runs_eval.txt
-v2d-write-checkpoints --split eval
-COMMIT_URL=<this repository's commit URL> bash scripts/pack_submission.sh eval
+make reproduce COMMIT_URL=<this repository's commit URL>
 ```
+
+`make reproduce` runs `make reconstruct`, `make train` and `make submission` in order, each on
+the split given by `SPLIT` (default `eval`). Every step is a `v2d-*` command, listed by
+`make help`.
 
 Training takes about 3 hours per episode on one GPU. Settings are documented in
 [docs/configuration.md](docs/configuration.md).
