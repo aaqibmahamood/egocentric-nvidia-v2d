@@ -15,7 +15,7 @@ import numpy as np
 
 from v2d_t3.cli.options import configure_logging
 from v2d_t3.config import load_episodes, load_paths, load_rig_config
-from v2d_t3.prepare import video_path
+from v2d_t3.reconstruction.prepare import video_path
 
 logger = logging.getLogger(__name__)
 TILE_WIDTH_PX = 384

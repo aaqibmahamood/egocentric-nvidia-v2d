@@ -31,7 +31,7 @@ from v2d_t3.config import (
     load_pipeline_config,
 )
 from v2d_t3.conventions import read_depth_png
-from v2d_t3.mesh_select import pointmap, usable_frames, view_sets
+from v2d_t3.meshes.mesh_select import pointmap, usable_frames, view_sets
 from v2d_t3.process import CommandError, run_logged
 
 logger = logging.getLogger(__name__)

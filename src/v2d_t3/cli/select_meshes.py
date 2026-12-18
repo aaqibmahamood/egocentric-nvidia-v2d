@@ -4,7 +4,7 @@ Needs ``v2d-build-mesh-candidates``. The pool for an object is the candidates bu
 the same episode; no other episode's video is used. Each
 candidate is budgeted as the packer does, placed on the tracked mesh with the host's CD-O
 registration and judged against this episode's masks and depth at the tracked poses (see
-``v2d_t3.mesh_select``). A winner is written in the tracked body frame, so the track's poses
+``v2d_t3.meshes.mesh_select``). A winner is written in the tracked body frame, so the track's poses
 apply to it unchanged; when the tracked mesh is kept, no file is written. On the public split
 the report adds each mesh's CD-O against the scan, for grading only.
 
@@ -24,7 +24,6 @@ from typing import Any
 import numpy as np
 import trimesh
 
-from v2d_t3 import kit
 from v2d_t3.cli.build_mesh_candidates import (
     BUNDLE,
     CANDIDATES,
@@ -43,7 +42,7 @@ from v2d_t3.config import (
     load_pipeline_config,
 )
 from v2d_t3.conventions import read_depth_png
-from v2d_t3.mesh_select import (
+from v2d_t3.meshes.mesh_select import (
     SELECTED_MESH,
     SELECTION_REPORT,
     JudgeFrame,
@@ -51,7 +50,8 @@ from v2d_t3.mesh_select import (
     judge,
     pick,
 )
-from v2d_t3.proxy_score import chamfer_seed, load_scan
+from v2d_t3.scoring import kit
+from v2d_t3.scoring.proxy_score import chamfer_seed, load_scan
 
 logger = logging.getLogger(__name__)
 TRACKED = "tracked"

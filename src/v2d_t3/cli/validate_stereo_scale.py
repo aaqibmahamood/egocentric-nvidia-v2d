@@ -22,14 +22,14 @@ import pyarrow.parquet as pq
 import trimesh
 from scipy import ndimage
 
-from v2d_t3.calib import load_rig
 from v2d_t3.cli.options import add_report_options, configure_logging, write_report
 from v2d_t3.config import load_episodes, load_paths, load_rig_config
 from v2d_t3.conventions import episode_id, pose7_wxyz_to_matrix
+from v2d_t3.depth.calib import load_rig
+from v2d_t3.depth.stereo import StereoDepth, colour_pinhole
 from v2d_t3.geometry import Plane, ScaleSweepParams, icp_scale_sweep, ransac_plane
-from v2d_t3.prepare import CALIBRATION_FILE, read_frame, video_path
-from v2d_t3.proxy_score import load_scan
-from v2d_t3.stereo import StereoDepth, colour_pinhole
+from v2d_t3.reconstruction.prepare import CALIBRATION_FILE, read_frame, video_path
+from v2d_t3.scoring.proxy_score import load_scan
 
 logger = logging.getLogger(__name__)
 FRAMES = (0, 40)

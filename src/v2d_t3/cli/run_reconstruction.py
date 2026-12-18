@@ -32,8 +32,8 @@ from v2d_t3.config import (
     load_paths,
     load_pipeline_config,
 )
-from v2d_t3.prepare import hardlink_tree, link_object
 from v2d_t3.process import CommandError, run_logged
+from v2d_t3.reconstruction.prepare import hardlink_tree, link_object
 
 logger = logging.getLogger(__name__)
 DETECTIONS = "dino_detections.json"

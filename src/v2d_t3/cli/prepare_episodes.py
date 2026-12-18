@@ -22,7 +22,7 @@ from v2d_t3.cli.options import (
     selected_episodes,
 )
 from v2d_t3.config import load_episodes, load_paths, load_pipeline_config, load_rig_config
-from v2d_t3.prepare import (
+from v2d_t3.reconstruction.prepare import (
     fuse_depth,
     link_object,
     prepare_inputs,

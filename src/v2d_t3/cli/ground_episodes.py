@@ -3,8 +3,8 @@
 Per object, under its own sequence id ``ep<N>_<object>``: copy ``result_final/`` as the bundle,
 run the task-library loader on the host (MANO forward kinematics, world kept as reconstructed),
 then retarget to the floating Sharpa hand (options from config/pipeline.yaml) and generate rigid
-URDFs in the Robotic Grounding container. ``v2d_t3.merge`` then writes the multi-body reference
-and the table support under the FlashCHORD assets root.
+URDFs in the Robotic Grounding container. ``v2d_t3.grounding.merge`` then writes the multi-body
+reference and the table support under the FlashCHORD assets root.
 
 Usage: v2d-ground-episodes --split public --episodes 41
 Environment: PIPELINE_PYTHON; MANO_DIR (holds models/MANO_{LEFT,RIGHT}.pkl);
@@ -35,8 +35,13 @@ from v2d_t3.cli.options import (
 )
 from v2d_t3.config import Paths, PipelineConfig, load_episodes, load_paths, load_pipeline_config
 from v2d_t3.conventions import episode_id
-from v2d_t3.merge import ObjectInput, Placement, merge_episode
-from v2d_t3.object_physics import centre_of_mass, solid_mass, write_centre_of_mass, write_mass
+from v2d_t3.grounding.merge import ObjectInput, Placement, merge_episode
+from v2d_t3.grounding.object_physics import (
+    centre_of_mass,
+    solid_mass,
+    write_centre_of_mass,
+    write_mass,
+)
 from v2d_t3.process import run_logged
 
 logger = logging.getLogger(__name__)

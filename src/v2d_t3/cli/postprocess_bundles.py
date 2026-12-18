@@ -8,7 +8,7 @@ object is read per frame from the tracked mesh's silhouette against the SAM 2 ob
 (``masks/1``), hand pixels (``masks/2``, ``masks/3``) left out. A mesh chosen
 by ``v2d-select-meshes`` (``<object>/mesh_selected.obj``, in the tracked body frame) replaces
 the bundle's ``mesh.obj``. Then, per episode, a mesh whose frame-0 bottom floats above the
-stereo table (and not on another object) is stretched down to it (``v2d_t3.support``).
+stereo table (and not on another object) is stretched down to it (``v2d_t3.meshes.support``).
 Last, every final track turns no faster than the fastest motion-capture object of the public
 split (``final_rotation_rate_deg_per_frame``).
 
@@ -35,8 +35,8 @@ from v2d_t3.cli.options import add_episode_options, configure_logging, selected_
 from v2d_t3.config import load_episodes, load_paths, load_priors
 from v2d_t3.conventions import invert
 from v2d_t3.geometry import symmetry_axis
-from v2d_t3.mesh_select import SELECTED_MESH, render_depth, silhouette_iou
-from v2d_t3.support import (
+from v2d_t3.meshes.mesh_select import SELECTED_MESH, render_depth, silhouette_iou
+from v2d_t3.meshes.support import (
     first_table_sample,
     read_obj_vertices,
     rests_on_other,
@@ -44,7 +44,7 @@ from v2d_t3.support import (
     table_height,
     write_obj_vertices,
 )
-from v2d_t3.track_priors import (
+from v2d_t3.reconstruction.track_priors import (
     PriorParams,
     TrackEvidence,
     apply_priors,

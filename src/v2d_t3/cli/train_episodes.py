@@ -23,14 +23,14 @@ from typing import Any
 from v2d_t3.cli.options import add_episode_options, configure_logging, selected_episodes
 from v2d_t3.config import load_episodes, load_paths
 from v2d_t3.conventions import episode_id
-from v2d_t3.flashchord_client import (
+from v2d_t3.training.flashchord_client import (
     CONTAINER_ASSETS,
     CONTAINER_WORKSPACE,
     FC_SUBDIR,
     container_name,
     train_and_score,
 )
-from v2d_t3.train_config import (
+from v2d_t3.training.train_config import (
     TrainConfig,
     load_train_config,
     recipe_thresholds,

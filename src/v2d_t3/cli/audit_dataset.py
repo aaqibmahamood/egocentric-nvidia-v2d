@@ -18,7 +18,7 @@ import pyarrow.parquet as pq
 
 from v2d_t3.config import load_paths
 from v2d_t3.conventions import episode_id, load_roster
-from v2d_t3.prepare import video_path
+from v2d_t3.reconstruction.prepare import video_path
 
 CAMERAS = ("ego_cam_a", "ego_cam_b", "ego_cam_c")
 ROSTER = "data/track_3_evaluation_objects.json"

@@ -20,7 +20,7 @@ from scipy.spatial.transform import Rotation
 
 from v2d_t3.cli.options import add_report_options, configure_logging, write_report
 from v2d_t3.config import load_episodes, load_paths
-from v2d_t3.proxy_score import load_reference, mean_scores, score_episode
+from v2d_t3.scoring.proxy_score import load_reference, mean_scores, score_episode
 
 logger = logging.getLogger(__name__)
 
