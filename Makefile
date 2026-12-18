@@ -1,4 +1,5 @@
-.PHONY: help setup fetch lint format test clean pipeline-pin
+.PHONY: help setup fetch lint format test clean pipeline-pin gpu-setup smoke reconstruct train \
+	submission reproduce
 
 PYTHON  ?= python3.12
 VENV    ?= .venv
@@ -14,15 +15,24 @@ KIT_SHA256 := 8d2bce64ecab6da4eee938fe2859bd60e767535af30068b386e2dc20a72cf43e
 DATASET    := nvidia/video_to_data_challenge
 DATASET_REVISION := 5f68335f3acc802033d1e80728c1633197521de8
 KIT_ADAPTER := src/v2d_t3/scoring/kit.py
+BIN   := $(VENV)/bin
+SPLIT ?= eval
+RUNS  ?= config/runs_$(SPLIT).txt
 
 help:
-	@echo "v2d-2026-track3"
+	@echo "egocentric-nvidia-v2d"
 	@echo "  setup   create $(VENV), install the package with dev tools, put the kit on the path"
 	@echo "  fetch   clone the pinned pipeline and MV-SAM3D, verify and unpack the kit, get the data"
 	@echo "  lint    black, isort, ruff and pylint"
 	@echo "  format  apply black and isort"
 	@echo "  test    unit and repository tests, CPU only"
 	@echo "  clean   remove tool caches"
+	@echo "  gpu-setup    images, weights and environments, once per GPU machine"
+	@echo "  smoke        reconstruction and training smoke tests"
+	@echo "  reconstruct  episodes to grounded references (SPLIT=eval)"
+	@echo "  train        one policy per episode from RUNS, then the checkpoint mapping"
+	@echo "  submission   pack the submission file (COMMIT_URL=<commit URL>)"
+	@echo "  reproduce    reconstruct, train and submission in order"
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -71,3 +81,31 @@ pipeline-pin:
 
 clean:
 	rm -rf .pytest_cache/ .ruff_cache/
+
+gpu-setup:
+	bash scripts/gpu/setup.sh
+
+smoke:
+	bash scripts/gpu/smoke.sh
+
+# The tracker runs twice: the second pass tracks at the scale v2d-estimate-scale corrected.
+reconstruct:
+	$(BIN)/v2d-prepare-episodes --split $(SPLIT)
+	$(BIN)/v2d-build-tracker-image
+	$(BIN)/v2d-run-reconstruction --split $(SPLIT)
+	$(BIN)/v2d-estimate-scale --split $(SPLIT)
+	$(BIN)/v2d-run-reconstruction --split $(SPLIT)
+	$(BIN)/v2d-build-mesh-candidates --split $(SPLIT)
+	$(BIN)/v2d-select-meshes --split $(SPLIT)
+	$(BIN)/v2d-postprocess-bundles --split $(SPLIT)
+	$(BIN)/v2d-ground-episodes --split $(SPLIT)
+
+train:
+	bash scripts/gpu/train_queue.sh $(RUNS)
+	$(BIN)/v2d-write-checkpoints --split $(SPLIT)
+
+submission:
+	@test -n "$(COMMIT_URL)" || { echo "set COMMIT_URL to this repository's commit URL"; exit 2; }
+	COMMIT_URL=$(COMMIT_URL) bash scripts/pack_submission.sh $(SPLIT)
+
+reproduce: reconstruct train submission
