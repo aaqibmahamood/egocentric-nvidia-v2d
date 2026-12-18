@@ -124,6 +124,21 @@ Built from the video alone, without scans, and shown as they stand on the table 
 - **The start pose matters.** Episodes 19 and 30 fail because the hand starts in an unstable pose.
 - **Reconstruction sets the ceiling.** No training change brought the weakest episodes under 6 cm.
 
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/v2d_t3/depth/` | Stereo calibration, metric depth and fusion with monocular depth |
+| `src/v2d_t3/reconstruction/` | Pipeline inputs, tracker recovery, object scale and track clean-up |
+| `src/v2d_t3/meshes/` | Mesh candidates, the silhouette judge and table support |
+| `src/v2d_t3/grounding/` | Multi-object reference, hand alignment and attachment, object physics |
+| `src/v2d_t3/training/` | FlashCHORD training client and training settings |
+| `src/v2d_t3/scoring/` | Local proxy scorer and the submission kit adapter |
+| `src/v2d_t3/cli/` | One module per `v2d-*` command |
+| `config/` | All settings, one typed file per concern |
+| `scripts/` | GPU machine setup, training queue and submission packing |
+| `tests/` | Unit tests at the same paths as `src/`, and repository checks |
+
 ## Run it
 
 Requirements: Linux, Docker with the NVIDIA Container Toolkit, a GPU with compute capability 8.0
