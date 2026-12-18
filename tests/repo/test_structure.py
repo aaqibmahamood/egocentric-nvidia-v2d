@@ -97,15 +97,18 @@ def test_console_scripts_match_cli_modules():
 
 
 def test_tests_mirror_src():
-    """Every test file mirrors a source module of the same name."""
-    modules = {Path(f).stem for f in repo_files() if f.startswith("src/v2d_t3/")}
-    orphans = [
-        f
-        for f in repo_files()
-        if re.fullmatch(r"tests/test_\w+\.py", f)
-        and Path(f).stem.removeprefix("test_") not in modules
-    ]
-    assert not orphans, f"tests with no module of the same name: {orphans}"
+    """Each test sits at its module's path: tests/<area>/test_<m>.py mirrors src/v2d_t3/<area>."""
+    files = set(repo_files())
+    tests = [f for f in files if re.fullmatch(r"tests/(\w+/)?test_\w+\.py", f)]
+    orphans = []
+    for f in tests:
+        area = Path(f).parent.relative_to("tests")
+        if area.parts[:1] == ("repo",):
+            continue
+        module = Path("src/v2d_t3") / area / (Path(f).stem.removeprefix("test_") + ".py")
+        if module.as_posix() not in files:
+            orphans.append(f)
+    assert not orphans, f"tests not at their module's path: {orphans}"
 
 
 def test_no_host_specific_or_private_text():
