@@ -2,9 +2,9 @@
 
 The image as built from the pinned pipeline is kept as ``v2d_foundation_pose:pinned``; its
 tracker source must equal the pinned checkout's, or the build stops. The patched tracker
-(``v2d_t3.tracker_recovery``, settings from ``tracker_recovery`` in config/pipeline.yaml) is
-layered on top and tagged ``latest``, the tag every pipeline step runs. ``--restore`` puts the
-unpatched image back on ``latest``.
+(``v2d_t3.reconstruction.tracker_recovery``, settings from ``tracker_recovery`` in
+config/pipeline.yaml) is layered on top and tagged ``latest``, the tag every pipeline step runs.
+``--restore`` puts the unpatched image back on ``latest``.
 
 Usage: v2d-build-tracker-image [--restore]
 """
@@ -21,7 +21,7 @@ from pathlib import Path
 from v2d_t3.cli.options import configure_logging
 from v2d_t3.config import load_paths, load_pipeline_config
 from v2d_t3.process import CommandError
-from v2d_t3.tracker_recovery import patch_tracker
+from v2d_t3.reconstruction.tracker_recovery import patch_tracker
 
 logger = logging.getLogger(__name__)
 IMAGE = "v2d_foundation_pose"

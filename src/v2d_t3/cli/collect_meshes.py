@@ -21,8 +21,8 @@ import trimesh
 from v2d_t3.cli.options import configure_logging
 from v2d_t3.config import SPLITS, load_episodes, load_paths
 from v2d_t3.conventions import episode_id
-from v2d_t3.flashchord_client import CONTAINER_ASSETS
-from v2d_t3.merge import PROCESSED
+from v2d_t3.grounding.merge import PROCESSED
+from v2d_t3.training.flashchord_client import CONTAINER_ASSETS
 
 logger = logging.getLogger(__name__)
 

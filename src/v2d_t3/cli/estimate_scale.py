@@ -42,8 +42,9 @@ from v2d_t3.config import (
     load_pipeline_config,
 )
 from v2d_t3.conventions import read_depth_png
-from v2d_t3.mesh_select import SELECTED_MESH, SELECTION_REPORT
-from v2d_t3.object_scale import (
+from v2d_t3.meshes.mesh_select import SELECTED_MESH, SELECTION_REPORT
+from v2d_t3.process import run_logged
+from v2d_t3.reconstruction.object_scale import (
     clear_frames,
     consensus_scale,
     long_axis_span,
@@ -51,7 +52,6 @@ from v2d_t3.object_scale import (
     rescale_obj,
     table_height,
 )
-from v2d_t3.process import run_logged
 
 logger = logging.getLogger(__name__)
 # The gate reads every third large-mask frame, needs this many depth pixels, and caps the points.

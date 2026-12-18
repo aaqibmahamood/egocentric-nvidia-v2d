@@ -19,7 +19,7 @@ from pathlib import Path
 from v2d_t3.cli.check_upload import selected_name
 from v2d_t3.cli.options import configure_logging
 from v2d_t3.config import CONFIG_DIR, SPLITS, ConfigError, load_episodes, load_paths
-from v2d_t3.flashchord_client import FC_SUBDIR
+from v2d_t3.training.flashchord_client import FC_SUBDIR
 
 logger = logging.getLogger(__name__)
 RUN_NAME = re.compile(r"[A-Za-z0-9_]+")

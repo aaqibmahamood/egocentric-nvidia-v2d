@@ -19,11 +19,11 @@ from pathlib import Path
 
 import numpy as np
 
-from v2d_t3 import kit
 from v2d_t3.cli.options import configure_logging
 from v2d_t3.config import Paths, load_episodes, load_paths
 from v2d_t3.conventions import episode_id, matrix_to_pose7_xyzw
-from v2d_t3.proxy_score import Reference, load_reference, mean_scores, score_episode
+from v2d_t3.scoring import kit
+from v2d_t3.scoring.proxy_score import Reference, load_reference, mean_scores, score_episode
 
 logger = logging.getLogger(__name__)
 # Faces and vertices the kit packer simplifies every submitted mesh to.

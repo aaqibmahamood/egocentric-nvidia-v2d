@@ -14,10 +14,10 @@ from typing import Any
 import yaml
 
 from v2d_t3.conventions import episode_id
-from v2d_t3.prepare import TableGravityParams
-from v2d_t3.stereo import SgbmParams
-from v2d_t3.track_priors import BaseCompletion, HandLowpass, PriorParams
-from v2d_t3.tracker_recovery import RecoveryParams
+from v2d_t3.depth.stereo import SgbmParams
+from v2d_t3.reconstruction.prepare import TableGravityParams
+from v2d_t3.reconstruction.track_priors import BaseCompletion, HandLowpass, PriorParams
+from v2d_t3.reconstruction.tracker_recovery import RecoveryParams
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = REPO_ROOT / "config"

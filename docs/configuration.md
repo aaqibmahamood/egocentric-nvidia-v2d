@@ -1,6 +1,6 @@
 # Configuration
 
-Each file has one typed loader in `src/v2d_t3/config.py` or `train_config.py` that rejects
+Each file has one typed loader in `src/v2d_t3/config.py` or `src/v2d_t3/training/train_config.py` that rejects
 unknown keys, missing keys and out-of-range values, naming the file and the key. No required
 value has a silent default.
 

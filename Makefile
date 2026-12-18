@@ -13,7 +13,7 @@ KIT_ZIP    ?= external/v2d_submission_kit.zip
 KIT_SHA256 := 8d2bce64ecab6da4eee938fe2859bd60e767535af30068b386e2dc20a72cf43e
 DATASET    := nvidia/video_to_data_challenge
 DATASET_REVISION := 5f68335f3acc802033d1e80728c1633197521de8
-KIT_ADAPTER := src/v2d_t3/kit.py
+KIT_ADAPTER := src/v2d_t3/scoring/kit.py
 
 help:
 	@echo "v2d-2026-track3"
@@ -29,7 +29,7 @@ setup:
 	$(PY) -m pip install -q -e ".[dev]"
 	@if [ -d external/v2d_submission_kit ]; then \
 	  $(PY) -m pip install -q -r external/v2d_submission_kit/requirements.txt && \
-	  $(PY) -c "from v2d_t3.config import load_paths; from v2d_t3.kit import install_path; print(install_path(load_paths().kit_root))"; \
+	  $(PY) -c "from v2d_t3.config import load_paths; from v2d_t3.scoring.kit import install_path; print(install_path(load_paths().kit_root))"; \
 	else echo "kit not unpacked yet: run make fetch, then make setup again"; fi
 
 fetch: external/video_to_data external/MV-SAM3D external/v2d_submission_kit data/v2d/track_3

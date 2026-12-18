@@ -22,7 +22,7 @@ import time
 
 from v2d_t3.cli.options import configure_logging
 from v2d_t3.config import load_paths
-from v2d_t3.flashchord_client import (
+from v2d_t3.training.flashchord_client import (
     CONTAINER_WORKSPACE,
     FC_SUBDIR,
     METRIC_KEYS,
@@ -30,7 +30,7 @@ from v2d_t3.flashchord_client import (
     container_name,
     train_and_score,
 )
-from v2d_t3.train_config import (
+from v2d_t3.training.train_config import (
     load_train_config,
     recipe_thresholds,
     scaled_thresholds,

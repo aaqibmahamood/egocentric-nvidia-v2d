@@ -18,17 +18,17 @@ import shutil
 import sys
 from pathlib import Path
 
-from v2d_t3 import kit
 from v2d_t3.cli.options import configure_logging
 from v2d_t3.config import SPLITS, Episode, load_episodes, load_paths
 from v2d_t3.conventions import episode_id
-from v2d_t3.flashchord_client import (
+from v2d_t3.scoring import kit
+from v2d_t3.training.flashchord_client import (
     CONTAINER_WORKSPACE,
     FC_SUBDIR,
     container_name,
     evaluate_checkpoint,
 )
-from v2d_t3.train_config import load_train_config
+from v2d_t3.training.train_config import load_train_config
 
 logger = logging.getLogger(__name__)
 RESULTS_DIR = "submission_results"

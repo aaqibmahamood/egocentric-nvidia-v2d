@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parents[2]
 EXTERNAL = REPO / "external"
 MODULES = "video_to_data/reconstruction/modules"
 CALLERS = {
-    "src/v2d_t3/prepare.py": [f"{MODULES}/v2d_moge/docker/run_video_to_depth.py"],
+    "src/v2d_t3/reconstruction/prepare.py": [f"{MODULES}/v2d_moge/docker/run_video_to_depth.py"],
     "src/v2d_t3/cli/run_reconstruction.py": [
         f"{MODULES}/v2d_pipelines/run_ego_reconstruction.py",
         f"{MODULES}/v2d_grounding_dino/docker/run_image_to_object_bboxes.py",

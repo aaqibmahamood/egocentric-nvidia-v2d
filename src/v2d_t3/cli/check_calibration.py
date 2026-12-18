@@ -18,7 +18,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from v2d_t3.calib import (
+from v2d_t3.config import load_paths, load_rig_config
+from v2d_t3.depth.calib import (
     Camera,
     load_rig,
     row_alignment_px,
@@ -26,8 +27,7 @@ from v2d_t3.calib import (
     summarise_alignment,
     undistort_maps,
 )
-from v2d_t3.config import load_paths, load_rig_config
-from v2d_t3.prepare import CALIBRATION_FILE, read_frame, video_path
+from v2d_t3.reconstruction.prepare import CALIBRATION_FILE, read_frame, video_path
 
 EPISODES = (0, 11, 18, 23, 41)
 FRAMES = (0, 60, 120)
